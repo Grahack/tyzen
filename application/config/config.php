@@ -11,7 +11,7 @@
 |	http://www.your-site.com/
 |
 */
-$config['base_url']	= "http://test.local/tyzen/src/";
+$config['base_url']	= "http://baco.myftp.org/tyzen/";
 
 /*
 |--------------------------------------------------------------------------
