@@ -329,16 +329,22 @@ class Tyzen_model extends Model {
 		// toute la section 'tag cloud' est pompée sur
 		// http://www.pckult.net/index.php?Itemid=7&id=551&option=com_content&task=view
 		$tags = array();
+
+		// Quick fix to support sqlite3: $tag_col_str is 't.tag' or 'tag'
 		
 		if(empty($searched_tags))
 		{
+			$tag_col_str = 'tag';
+
 			$this->db->from( $this->config->item('contact_tags','ty_db_tables'));
 			
-			$this->db->select( 'tag' );
+			$this->db->select( $tag_col_str );
 			$this->db->select( 'COUNT(contact_tags_id) as quantity' );
 		}
 		else
 		{
+			$tag_col_str = 't.tag';
+
 			$this->db->from( $this->config->item('contact_tags','ty_db_tables') . ' AS t');
 			
 			foreach( $searched_tags as $key => $tag )
@@ -349,21 +355,17 @@ class Tyzen_model extends Model {
 				$this->db->where( 't.tag != t'.$key.'.tag' );
 			}
 			
-			$this->db->select( 't.tag' );
+			$this->db->select( $tag_col_str );
 			$this->db->select( 'COUNT(t.contact_tags_id) as quantity' );	
-			
-			
-			
-			
 		}
 		
-		$this->db->group_by('tag');
+		$this->db->group_by( $tag_col_str );
 		$query = $this->db->get();
 		if ( $query->num_rows() )
 		{
 			foreach ( $query->result_array() as $row )
 			{
-				$tags[$row['tag']] = $row['quantity'];
+				$tags[$row[$tag_col_str]] = $row['quantity'];
 			}
 		}
 		return $tags;
