@@ -52,11 +52,11 @@ function field_and_details($array, $nothing = '&Oslash;', $output_type = '', $fi
 				foreach($array as $field => $details)
 				{
 					if( $field_type == 'tel')
-						$lines[] = $details . '&nbsp;&raquo;&nbsp;' . phone_number_callable_html( $field );
+						$lines[] = space2nbsp( $details . ' &raquo; ' ) . phone_number_callable_html( $field );
 					else
 						$lines[] = space2nbsp( $details . ' &raquo; <strong>' . $field . '</strong>');
 				}
-				return join($lines, "\n");
+				return join($lines, ",&nbsp;");
 			case 'vcf':
 				foreach($array as $field => $details)
 					$lines[] = $details . ': ' . $field;

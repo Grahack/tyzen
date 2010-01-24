@@ -117,7 +117,7 @@ function display_my_location( $type, $location, $cities = array())
 		$out.= field_and_details($location['phones'], $ci->lang->line('ty_no_phone'), $type, 'tel');
 		if($location['location_details']) {
 			$details = '';
-			$details.= ' (';
+			$details.= '&nbsp;(';
 			$details.= $location['location_details'];
 			$details.= ')';
 			$details = space2nbsp($details);
