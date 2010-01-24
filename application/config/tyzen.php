@@ -113,11 +113,15 @@ function display_my_location( $type, $location, $cities = array())
 			$out.= ' ';
 		}
 		$out.= ', ';
-		$out.= field_and_details($location['phones'], $ci->lang->line('ty_no_phone'), $type);
+		$out = space2nbsp($out);
+		$out.= field_and_details($location['phones'], $ci->lang->line('ty_no_phone'), $type, 'tel');
 		if($location['location_details']) {
-			$out.= ' (';
-			$out.= $location['location_details'];
-			$out.= ')';
+			$details = '';
+			$details.= ' (';
+			$details.= $location['location_details'];
+			$details.= ')';
+			$details = space2nbsp($details);
+			$out.= $details;
 		}
 		break;
 	case 'vcf' :

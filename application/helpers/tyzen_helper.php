@@ -26,13 +26,13 @@ function space2nbsp( $str )
 	return str_replace(' ', '&nbsp;', $str);
 }
 
-function field_and_details($array, $nothing = '&Oslash;', $type = '')
+function field_and_details($array, $nothing = '&Oslash;', $output_type = '', $field_type = '')
 {
 	$unknown = 'unknown field_and_details() type';
 	$return = '';
 	if(empty($array))
 	{
-		switch( $type )
+		switch( $output_type )
 		{
 			case 'html':
 				return $return.= space2nbsp($nothing);
@@ -46,11 +46,16 @@ function field_and_details($array, $nothing = '&Oslash;', $type = '')
 	else
 	{
 		$lines = array();
-		switch( $type )
+		switch( $output_type )
 		{
 			case 'html':
 				foreach($array as $field => $details)
-					$lines[] = space2nbsp( $details . ' &raquo; <strong>' . $field . '</strong>');
+				{
+					if( $field_type == 'tel')
+						$lines[] = $details . '&nbsp;&raquo;&nbsp;' . phone_number_callable_html( $field );
+					else
+						$lines[] = space2nbsp( $details . ' &raquo; <strong>' . $field . '</strong>');
+				}
 				return join($lines, "\n");
 			case 'vcf':
 				foreach($array as $field => $details)
@@ -420,4 +425,13 @@ function norm($html){
 	}
 	//-- We are ASCII only!
 	return $ascii_html;
+}
+
+function phone_number_callable($number){
+	return str_replace( ' ', '', $number);
+}
+
+function phone_number_callable_html($number){
+	$callable = phone_number_callable($number);
+	return '<a href="wtai://wp/mc;'.$callable.'">'.space2nbsp($number).'</a>';
 }

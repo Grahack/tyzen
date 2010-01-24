@@ -27,7 +27,7 @@
 	</tr>
 	<tr>
 		<td><?=$this->lang->line('ty_phones')?></td>
-		<td><?php echo field_and_details($contact['phones'], $this->lang->line('ty_no_phone'), 'html');?></td>
+		<td><?php echo field_and_details($contact['phones'], $this->lang->line('ty_no_phone'), 'html', 'tel');?></td>
 	</tr>
 	<tr>
 		<td><?=$this->lang->line('ty_emails')?></td>
@@ -46,8 +46,9 @@
 					<?php $out = '';?>
 					<?php $out.= $details;?>
 					<?php $out.= ': ';?>
+					<?php $out = space2nbsp($out);?>
 					<?php $out.= display_my_location( 'html', $location, $cities );?>
-					<?php echo space2nbsp($out);?>
+					<?php echo $out;?>
 				</li>
 				<?php } ?>
 			</ul>
