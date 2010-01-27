@@ -40,7 +40,14 @@ $active_record = TRUE;
 $db['default']['hostname'] = "localhost";
 $db['default']['username'] = "root";
 $db['default']['password'] = "";
-$db['default']['database'] = "sqlite:/home/chri/apps/tyzen/contacts.db";
+switch($_SERVER['HTTP_HOST']){
+    case '127.0.0.1': $db_path = "sqlite:/data/prj/test/www/tyzen/src/contacts.db";
+        break;
+    case 'baco.myftp.org': $db_path = "sqlite:/home/chri/apps/tyzen/contacts.db";
+        break;
+    default: exit("Database path not configured.");
+}
+$db['default']['database'] = $db_path;
 $db['default']['dbdriver'] = "pdo";
 $db['default']['dbprefix'] = "";
 $db['default']['pconnect'] = TRUE;

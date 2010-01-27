@@ -11,7 +11,13 @@
 |	http://www.your-site.com/
 |
 */
-$config['base_url']	= "http://baco.myftp.org/tyzen/";
+switch($_SERVER['HTTP_HOST']){
+    case '127.0.0.1': $config['base_url'] = "http://127.0.0.1/tyzen/src/";
+        break;
+    case 'baco.myftp.org': $config['base_url'] = "http://baco.myftp.org/tyzen/";
+        break;
+    default: exit("Please set CI base_url.");
+}
 
 /*
 |--------------------------------------------------------------------------
