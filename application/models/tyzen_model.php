@@ -365,7 +365,7 @@ class Tyzen_model extends Model {
 		{
 			foreach ( $query->result_array() as $row )
 			{
-				$tags[$row[$tag_col_str]] = $row['quantity'];
+				$tags[$row['tag']] = $row['quantity'];
 			}
 		}
 		return $tags;
