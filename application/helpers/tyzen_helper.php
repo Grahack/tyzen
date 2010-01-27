@@ -29,16 +29,15 @@ function space2nbsp( $str )
 function field_and_details($array, $nothing = '&Oslash;', $output_type = '', $field_type = '')
 {
 	$unknown = 'unknown field_and_details() type';
-	$return = '';
 	if(empty($array))
 	{
 		switch( $output_type )
 		{
 			case 'html':
-				return $return.= space2nbsp($nothing);
+				return space2nbsp($nothing);
 			case 'vcf':
 			case 'txt':
-				return $return.= $nothing;
+				return $nothing;
 			default:
 				return $unknown;
 		}
