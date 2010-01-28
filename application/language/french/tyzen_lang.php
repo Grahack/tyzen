@@ -9,6 +9,7 @@ $lang['ty_prev'] = "Préc.";
 $lang['ty_next'] = "Suiv.";
 $lang['ty_help'] = "Help";
 $lang['ty_backup'] = "Backup";
+$lang['ty_global_vcf'] = "VCF(global)";
 $lang['ty_vcfs'] = "VCFs";
 $lang['ty_vcf'] = "VCF";
 $lang['ty_txts'] = "TXTs";

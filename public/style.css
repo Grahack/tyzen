@@ -79,7 +79,7 @@ strong {
 	padding-top: 10px;
 }
 
-.help-link, .backup-link, .vcfs-link, .txts-links {
+.help-link, .backup-link, .vcf-global-link, .vcfs-link, .txts-links {
 	float: right;
 	padding: 3px;
 }

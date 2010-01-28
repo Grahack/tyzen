@@ -298,6 +298,29 @@ class Admin extends Controller {
 		force_download( $filename . '.zip', $backup );
 	}
 	
+	function vcf()
+	{
+		$this->load->database();
+		$this->load->model('tyzen_model');
+		$this->load->helper('tyzen');
+		
+		$contacts = $this->tyzen_model->get_contacts();
+		
+		$vcf = '';
+		foreach($contacts['contacts'] as $contact)
+		{
+			$vcf_content = $this->load->view(
+				'tyzen/contacts/view_vcf',
+				array('contact' => $contact,
+					'locations' => $contacts['locations'],
+					'cities' => $contacts['cities']),
+				true);
+			$vcf.= norm( $vcf_content );
+		}
+		
+		echo $vcf;
+	}
+
 	function vcfs()
 	{
 		$this->load->database();
