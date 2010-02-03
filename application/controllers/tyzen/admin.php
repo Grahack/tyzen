@@ -305,6 +305,7 @@ class Admin extends Controller {
 		$this->load->helper('tyzen');
 		
 		$contacts = $this->tyzen_model->get_contacts();
+		$locations = $this->tyzen_model->get_locations();
 		
 		$vcf = '';
 		foreach($contacts['contacts'] as $contact)
@@ -314,6 +315,16 @@ class Admin extends Controller {
 				array('contact' => $contact,
 					'locations' => $contacts['locations'],
 					'cities' => $contacts['cities']),
+				true);
+			$vcf.= norm( $vcf_content );
+		}
+		foreach($locations['locations'] as $location)
+		{
+			$vcf_content = $this->load->view(
+				'tyzen/locations/view_vcf',
+				array('location' => $location,
+					'locations' => $locations['locations'],
+					'cities' => $locations['cities']),
 				true);
 			$vcf.= norm( $vcf_content );
 		}
