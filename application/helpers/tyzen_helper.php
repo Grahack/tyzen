@@ -441,6 +441,7 @@ function details_to_type($details){
     case 'fixe': return 'HOME';
     case 'pro': return 'WORK';
     case 'bureau': return 'WORK';
+    case 'boulot': return 'WORK';
     default: return 'OTHER';
     }
 }
