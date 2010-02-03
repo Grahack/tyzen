@@ -434,3 +434,13 @@ function phone_number_callable_html($number){
 	$callable = phone_number_callable($number);
 	return '<a href="wtai://wp/mc;'.$callable.'">'.space2nbsp($number).'</a>';
 }
+
+function details_to_type($details){
+    switch($details){
+    case 'portable': return 'MOBILE';
+    case 'fixe': return 'HOME';
+    case 'pro': return 'WORK';
+    case 'bureau': return 'WORK';
+    default: return 'OTHER';
+    }
+}

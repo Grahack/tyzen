@@ -15,7 +15,7 @@ FN:<?=$contact['firstname']?><?=(empty($contact['firstname'])?'':' ')?><?=$conta
 	foreach($contact['phones'] as $phone => $details)
 	{
 		$out = '';
-		$out.= 'TEL;TYPE='.($details=='portable'?'MOBILE':'OTHER');
+		$out.= 'TEL;TYPE='.details_to_type($details);
 		$out.= ',VOICE:';
 		$out.= phone_number_callable($phone);
 		echo $out . "\n";
@@ -28,7 +28,7 @@ FN:<?=$contact['firstname']?><?=(empty($contact['firstname'])?'':' ')?><?=$conta
         foreach($locations[$location_id]['phones'] as $phone => $phone_details)
         {
             $out = '';
-            $out.= 'TEL;TYPE='.($phone_details=='fixe'?'HOME':$location_details.$phone_details);
+            $out.= 'TEL;TYPE='.details_to_type($phone_details);
             $out.= ',VOICE:';
             $out.= phone_number_callable($phone);
             echo $out . "\n";
@@ -40,7 +40,7 @@ FN:<?=$contact['firstname']?><?=(empty($contact['firstname'])?'':' ')?><?=$conta
 	foreach($contact['emails'] as $email => $details)
 	{
 		$out = '';
-		$out.= 'EMAIL;TYPE='.($details=='perso'?'HOME':'OTHER');
+		$out.= 'EMAIL;TYPE='.details_to_type($details);
 		$out.= ':';
 		$out.= $email;
 		echo $out . "\n";
