@@ -12,6 +12,7 @@
 <table>
 <?php foreach($locations as $location) { ?>
 <tr>
+	<td><?php echo anchor('tyzen/locations/view/'.$location['locations_id'].'/vcf', $this->lang->line('ty_vcf'))?></td>
 	<td><?php echo anchor('tyzen/locations/edit/'.$location['locations_id'], $this->lang->line('ty_edit'))?></td>
 	<td><?php echo anchor('tyzen/locations/delete/'.$location['locations_id'], $this->lang->line('ty_delete'), array("onClick" => "return(confirm('".$this->lang->line('ty_delete')." ?'))"))?></td>
 	<td>

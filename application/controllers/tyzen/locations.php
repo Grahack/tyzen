@@ -12,6 +12,7 @@ class Locations extends Controller {
 		$this->lang->load('country');
 		$this->lang->load('tyzen');
 		$this->load->database();
+		$this->load->model('tyzen_model');
 	}
 	
 	function index()
@@ -26,6 +27,35 @@ class Locations extends Controller {
 		$this->load->view('tyzen/locations/home', $data);
 		$this->load->view('tyzen/footer');
 	}
+
+    function view( $location_id = false, $type = 'html' )
+    {
+        if( $location_id === false )
+        {
+            redirect( 'tyzen/locations' );
+        }
+        else
+        {
+            $data['location_id'] = $location_id;
+
+            $locations = $this->tyzen_model->get_locations( $location_id );
+			if(!empty($locations['locations']))
+			{
+                $data['location'] = $locations['locations'][0];
+				unset($locations['locations']);
+				$data['cities'] = $locations['cities'];
+				unset($locations['cities']);
+				$data['cities'] = $this->tyzen_model->get_cities();
+			}
+        }
+
+		switch( $type )
+		{
+			case 'vcf':
+				$this->load->view('tyzen/locations/view_vcf', $data);
+				break;
+		}
+    }
 	
 	function edit( $location_id = false )
 	{
