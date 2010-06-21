@@ -445,3 +445,16 @@ function details_to_type($details){
     default: return 'OTHER';
     }
 }
+
+function location_to_contact_str( $location, $contacts ){
+	$ci =& get_instance();
+    $ret = '';
+    foreach( $contacts as $contacts_id => $contact )
+    foreach( $contact['locations'] as $locations_id => $details )
+    {
+        if ( $location['locations_id'] == $locations_id )
+            $ret.= ", ".$contact['firstname']." ".$contact['lastname'];
+    }
+    if ( $ret == '' ) $ret = $ci->lang->line( 'ty_unknown' );
+    return substr($ret, 2);
+}

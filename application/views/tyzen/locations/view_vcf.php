@@ -8,7 +8,7 @@ else
 	header('Content-type: text/plain');?>
 BEGIN:VCARD
 VERSION:3.0
-FN:<?=$location['address']?><?="\n"?>
+FN:<?=location_to_contact_str($location, $contacts)?> (<?=$location['address']?>)<?="\n"?>
 <?php if(!empty($location['phones']))
 {
 	foreach($location['phones'] as $phone => $details)

@@ -39,13 +39,14 @@ class Locations extends Controller {
             $data['location_id'] = $location_id;
 
             $locations = $this->tyzen_model->get_locations( $location_id );
+            $contacts = $this->tyzen_model->get_contacts();
 			if(!empty($locations['locations']))
 			{
                 $data['location'] = $locations['locations'][0];
 				unset($locations['locations']);
 				$data['cities'] = $locations['cities'];
 				unset($locations['cities']);
-				$data['cities'] = $this->tyzen_model->get_cities();
+				$data['contacts'] = $contacts['contacts'];
 			}
         }
 
