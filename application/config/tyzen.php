@@ -41,7 +41,7 @@ $tmp['field_size'] = array(
 		'name' => 50,
 		'country_id' => 2,
 		'relation' => 20,
-		'tag' => 20,
+		'tag' => 40,
 	);
 
 $tmp['available_relations'] = array(
