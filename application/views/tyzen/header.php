@@ -26,8 +26,9 @@
 		<?php } ?>
 	</head>
 	<body>
-		<div class="txts-links"><?php echo anchor_popup( 'tyzen/admin/txts', $this->lang->line( 'ty_txts' )); ?></div>
-		<div class="vcfs-link"><?php echo anchor_popup( 'tyzen/admin/vcfs', $this->lang->line( 'ty_vcfs' )); ?></div>
-		<div class="vcf-global-link"><?php echo anchor_popup( 'tyzen/admin/vcf', $this->lang->line( 'ty_global_vcf' )); ?></div>
-		<div class="backup-link"><?php echo anchor_popup( 'tyzen/admin/backup_db', $this->lang->line( 'ty_backup' )); ?></div>
-		<div class="help-link"><?php echo help_link(); ?></div>
+		<div class="header-links"><?php echo anchor_popup( 'tyzen/admin/txts', $this->lang->line( 'ty_txts' )); ?></div>
+		<div class="header-links"><?php echo anchor_popup( 'tyzen/admin/vcfs', $this->lang->line( 'ty_vcfs' )); ?></div>
+		<div class="header-links"><?php echo anchor_popup( 'tyzen/admin/vcf', $this->lang->line( 'ty_global_vcf' )); ?></div>
+		<div class="header-links"><?php echo anchor_popup( 'tyzen/admin/backup_db', $this->lang->line( 'ty_backup' )); ?></div>
+		<div class="header-links"><?php echo help_link(); ?></div>
+		<div class="header-links"><?php echo anchor( 'tyzen/contacts/edit', $this->lang->line( 'ty_create' )); ?></div>
