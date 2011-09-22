@@ -450,7 +450,7 @@ function details_to_type($details){
 function location_to_contact_str( $location, $contacts ){
 	$ci =& get_instance();
     $ret = '';
-    foreach( $contacts as $contacts_id => $contact )
+    foreach( $contacts['contacts'] as $contacts_id => $contact )
     if(!empty($contact['locations'])) {
         foreach( $contact['locations'] as $locations_id => $details )
         {
