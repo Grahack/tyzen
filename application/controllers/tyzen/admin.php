@@ -322,7 +322,8 @@ class Admin extends Controller {
 		{
 			$vcf_content = $this->load->view(
 				'tyzen/locations/view_vcf',
-				array('location' => $location,
+                array('contacts' => $contacts,
+                    'location' => $location,
 					'locations' => $locations['locations'],
 					'cities' => $locations['cities']),
 				true);
