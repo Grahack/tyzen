@@ -440,6 +440,9 @@ function details_to_type($details){
     switch($details){
     case 'portable': return 'MOBILE';
     case 'fixe': return 'HOME';
+    case 'appart': return 'HOME';
+    case 'maison': return 'HOME';
+    case 'fax': return 'FAX';
     case 'pro': return 'WORK';
     case 'bureau': return 'WORK';
     case 'boulot': return 'WORK';
