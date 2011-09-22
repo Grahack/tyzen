@@ -77,6 +77,7 @@ function pretty_date( $date )
 	$day = substr($date,3,2);
 	if($day[0]=='0') $day=substr($day, 1, 1);
 	$month_num = substr($date,0,2)-1;
+	if ( $month_num == -1 ) return '?';
 	$months = array(
 		'cal_january',
 		'cal_february',
