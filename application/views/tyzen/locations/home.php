@@ -16,9 +16,7 @@
 	<td><?php echo anchor('tyzen/locations/edit/'.$location['locations_id'], $this->lang->line('ty_edit'))?></td>
 	<td><?php echo anchor('tyzen/locations/delete/'.$location['locations_id'], $this->lang->line('ty_delete'), array("onClick" => "return(confirm('".$this->lang->line('ty_delete')." ?'))"))?></td>
 	<td>
-		<?php $out = '';?>
-		<?php $out.= display_my_location( 'html', $location, $cities );?>
-		<?php echo space2nbsp($out);?>
+		<?php echo display_my_location( 'html', $location, $cities );?>
 	</td>
 </tr>
 <?php } ?>

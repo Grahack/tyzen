@@ -18,7 +18,7 @@
 		<tr>
 			<td><?=$this->lang->line('ty_phones')?></td>
 			<td colspan="2">
-				<?php echo field_and_details($location['phones'], $this->lang->line('ty_no_phone'), 'html');?>
+				<?php echo field_and_details($location['phones'], $this->lang->line('ty_no_phone'), 'html', 'tel');?>
 			</td>
 		</tr>
 		<tr>

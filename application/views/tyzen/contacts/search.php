@@ -23,7 +23,7 @@
 <tr<?php echo ($line%2)?' class="odd"':''?>>
 	<td><?php echo anchor('tyzen/contacts/view/'.$contact['contacts_id'], space2nbsp( display_my_contact( $contact )))?></td>
 	<td><?php echo $contact['date_of_birth']?></td>
-	<td><?php echo field_and_details($contact['phones'], $this->lang->line('ty_no_phone'), 'html');?></td>
+	<td><?php echo field_and_details($contact['phones'], $this->lang->line('ty_no_phone'), 'html', 'tel');?></td>
 	<td><?php echo field_and_details($contact['emails'], $this->lang->line('ty_no_email'), 'html');?></td>
 	<td>
 		<?php if(empty($contact['locations'])) { ?>
