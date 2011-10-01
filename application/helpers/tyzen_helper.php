@@ -458,9 +458,17 @@ function location_to_contact_str( $location, $contacts ){
         foreach( $contact['locations'] as $locations_id => $details )
         {
             if ( $location['locations_id'] == $locations_id )
-                $ret.= ", ".$contact['firstname']." ".$contact['lastname'];
+                $ret.= ", " . myjoin(' ', array($contact['firstname'], $contact['lastname']));
         }
     }
     if ( $ret == '' ) $ret = $ci->lang->line( 'ty_unknown' );
     return substr($ret, 2);
+}
+
+function myjoin( $glue, $array){
+    $ret = '';
+    foreach( $array as $str )
+    if(!empty($str)) $ret.= $str . $glue;
+    // remove last ', '
+    return substr($ret, 0, -strlen($glue));
 }
