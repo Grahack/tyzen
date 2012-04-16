@@ -282,7 +282,7 @@ class Admin extends Controller {
 	function backup_db()
 	{
 		$this->load->dbutil();
-		$filename = date( 'ymd' ) . '_contacts';
+		$filename = date( 'Ymd' ) . '_contacts';
 		$prefs = array(
 				'tables'     => $this->config->item( 'ty_db_tables' ),
 				'ignore'     => array(),
@@ -363,7 +363,7 @@ class Admin extends Controller {
 		}
 		
 		$this->zip->add_data( $files );
-		$this->zip->download( date( 'ymd' ) . '_contacts_vcfs.zip' );
+		$this->zip->download( date( 'Ymd' ) . '_contacts_vcfs.zip' );
 	}
 	
 	function txts()
@@ -406,6 +406,6 @@ class Admin extends Controller {
 			true);
 		
 		$this->zip->add_data( $files );
-		$this->zip->download( date( 'ymd' ) . '_contacts_txts.zip' );
+		$this->zip->download( date( 'Ymd' ) . '_contacts_txts.zip' );
 	}
 }
