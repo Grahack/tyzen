@@ -438,7 +438,7 @@ function phone_number_callable_html($number){
 
 function details_to_type($details){
     switch($details){
-    case 'portable': return 'MOBILE';
+    case 'portable': return 'CELL';
     case 'fixe': return 'HOME';
     case 'appart': return 'HOME';
     case 'maison': return 'HOME';
