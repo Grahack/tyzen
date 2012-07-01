@@ -208,7 +208,7 @@ class CI_DB_pdo_driver extends CI_DB {
 */        
 function escape_str($str)        
 {
- return sqlite_escape_string($str);        
+ return SQLite3::escapeString($str);
 }
 
 
