@@ -38,7 +38,7 @@
 		</tr>
 		<tr>
 			<td class="add-delete">
-				<label for="add_phone"><?=$this->lang->line('ty_add_phone')?></label></td>
+				<label for="add_phone"><?=$this->lang->line('ty_add_phone')?></label>
 			</td>
 			<td colspan="2">
 				<input id="add_phone" name="add_phone" type="text" value="<?php echo $this->validation->add_phone;?>" />
@@ -61,7 +61,7 @@
 		</tr>
 		<tr>
 			<td class="add-delete">
-				<label for="add_email"><?=$this->lang->line('ty_add_email')?></label></td>
+				<label for="add_email"><?=$this->lang->line('ty_add_email')?></label>
 			</td>
 			<td colspan="2">
 				<input id="add_email" name="add_email" type="text" value="<?php echo $this->validation->add_email;?>" />
@@ -96,7 +96,7 @@
 		</tr>
 		<tr>
 			<td class="add-delete">
-				<label for="add_location"><?=$this->lang->line('ty_add_location')?></label></td>
+				<label for="add_location"><?=$this->lang->line('ty_add_location')?></label>
 			</td>
 			<td colspan="2">
 				<?php echo locations_drop_down( 'add_location', $available_locations, 'none');?>
