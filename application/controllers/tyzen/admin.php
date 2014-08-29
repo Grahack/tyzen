@@ -366,6 +366,40 @@ class Admin extends Controller {
 		$this->zip->download( date( 'Ymd' ) . '_contacts_vcfs.zip' );
 	}
 	
+	function annivs()
+	{
+		$this->load->database();
+		$this->load->model('tyzen_model');
+		$this->load->helper('tyzen');
+		
+		$this->load->library('zip');
+		$contacts = $this->tyzen_model->get_contacts();
+		
+		$files = array();
+		$ext = '.txt';
+
+        $today_mmdd = date('md');
+        $today_year = date('Y');
+		foreach($contacts['contacts'] as $contact)
+		{
+            $dob = $contact['date_of_birth'];
+            if ($dob == '' || $dob == '0000-00-00') continue;
+            $dob_mmdd = substr($dob, 5, 2) . substr($dob, 8, 2);
+            $dob_year = substr($dob, 0, 4);
+            $age = $today_year - $dob_year;
+            $anniv_year = $today_year;
+            if (strcmp($today_mmdd, $dob_mmdd) > 0) {
+                $age++;
+                $anniv_year++;
+            }
+			$txt_name = norm($anniv_year.$dob_mmdd.' '.$contact['lastname'].' '.$contact['firstname']);
+			$files[ $txt_name . $ext ] = $age.' ans ('.$dob.')';
+		}
+		
+		$this->zip->add_data( $files );
+		$this->zip->download( date( 'Ymd' ) . '_contacts_annivs.zip' );
+	}
+	
 	function txts()
 	{
 		$this->load->database();
