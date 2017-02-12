@@ -130,7 +130,8 @@ function &DB($params = '', $active_record_override = FALSE)
 
 	// Instantiate the DB adapter
 	$driver = 'CI_DB_'.$params['dbdriver'].'_driver';
-	$DB =& instantiate_class(new $driver($params));
+	$new_driver = new $driver($params);
+	$DB =& instantiate_class($new_driver);
 	
 	if ($DB->autoinit == TRUE)
 	{
