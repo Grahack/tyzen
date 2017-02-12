@@ -3,7 +3,7 @@
 <span class="nav"><?php echo anchor('tyzen/contacts/edit/'.($contact_id+1), $this->lang->line('ty_next'));?></span>
 <?php if(empty($contact)) { ?>
 	<div class="no-data"><?=$this->lang->line('ty_no_data')?></div>
-<? } else { ?>
+<?php } else { ?>
 <div class="validation-error"><?php echo $this->validation->error_string; ?></div>
 <?=form_open('tyzen/contacts/edit/'.$contact['contacts_id']);?>
 	<?php echo anchor('tyzen/contacts/delete/'.$contact['contacts_id'], $this->lang->line('ty_delete'), array("onClick" => "return(confirm('".$this->lang->line('ty_delete')." ?'))"))?>
@@ -130,4 +130,4 @@
 	</table>
 	<input name="submit" value="OK" type="submit" accesskey="s" />
 </form>
-<? } ?>
+<?php } ?>

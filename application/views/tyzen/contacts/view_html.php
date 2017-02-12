@@ -8,7 +8,7 @@
 <span class="nav"><?php echo anchor('tyzen/contacts/view/'.($contact_id).'/txt', $this->lang->line('ty_txt'));?></span>
 <?php if(empty($contact)) { ?>
 	<div class="no-data"><?=$this->lang->line('ty_no_data')?></div>
-<? } else { ?>
+<?php } else { ?>
 <span class="nav"><?php echo anchor('tyzen/contacts/edit/'.$contact['contacts_id'], $this->lang->line('ty_edit'));?></span>
 <table class="contact">
 	<?php foreach(array_keys($this->config->item('ty_db_fields_contacts')) as $field) { ?>
