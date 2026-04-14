@@ -12,7 +12,7 @@
 |
 */
 switch($_SERVER['HTTP_HOST']){
-    case '127.0.0.1': $config['base_url'] = "http://127.0.0.1/tyzen/src/";
+    case '127.0.0.1': $config['base_url'] = "http://127.0.0.1/tyzen/tyzen/src/";
         break;
     case 'baco.myftp.org': $config['base_url'] = "http://baco.myftp.org/tyzen/";
         break;
