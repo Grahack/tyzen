@@ -444,6 +444,7 @@ function details_to_type($details){
     case 'maison': return 'HOME';
     case 'fax': return 'FAX';
     case 'pro': return 'WORK';
+    case 'fixe pro': return 'WORK';
     case 'bureau': return 'WORK';
     case 'boulot': return 'WORK';
     default: return 'OTHER';

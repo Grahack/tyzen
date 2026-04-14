@@ -2,6 +2,7 @@
 
 $lang['ty_search'] = "Search";
 $lang['ty_create'] = "Create";
+$lang['ty_quick_contact'] = "Quick create";
 $lang['ty_edit'] = "Edit";
 $lang['ty_delete'] = "Delete";
 $lang['ty_back'] = "Back";

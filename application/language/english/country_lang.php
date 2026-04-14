@@ -224,7 +224,7 @@
 	$lang['country_ua'] =	"ukraine";
 	$lang['country_ug'] =	"ouganda";
 	$lang['country_um'] =	"îles mineures éloignées des états-unis";
-	$lang['country_us'] =	"états-unis";
+	$lang['country_us'] =	"États-unis";
 	$lang['country_uy'] =	"uruguay";
 	$lang['country_uz'] =	"ouzbékistan";
 	$lang['country_va'] =	"saint-siège (état de la cité du vatican)";

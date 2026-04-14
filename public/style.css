@@ -181,3 +181,7 @@ span.tagged a {
 a.birthday {
 	font-weight: normal;
 }
+
+pre {
+	font-family: monospace;
+}

@@ -31,4 +31,4 @@
 		<div class="header-links"><?php echo anchor_popup( 'tyzen/admin/vcf', $this->lang->line( 'ty_global_vcf' )); ?></div>
 		<div class="header-links"><?php echo anchor_popup( 'tyzen/admin/backup_db', $this->lang->line( 'ty_backup' )); ?></div>
 		<div class="header-links"><?php echo help_link(); ?></div>
-		<div class="header-links"><?php echo anchor( 'tyzen/contacts/edit', $this->lang->line( 'ty_create' )); ?></div>
+		<div class="header-links"><?php echo anchor( 'tyzen/contacts/edit', $this->lang->line( 'ty_quick_contact' )); ?></div>

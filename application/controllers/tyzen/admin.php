@@ -207,6 +207,10 @@ class Admin extends Controller {
 		$csv = $this->input->post( 'csv' );
 		if ( $this->validation->run())
 		{
+			if (count($__FILES__)) {
+				print_r($__FILES__['userfile']);
+				exit();
+			}
 			$lines = explode( "\n", $csv );
 			$new_csv = '';
 			// ignore empty or commented lines,
@@ -232,8 +236,8 @@ class Admin extends Controller {
 					{
 						$values = explode( ',', $line );
 						
-						// ignore successful lines (beginning with an integer)
-						if( ! preg_match('/[0-9]+/', $values[0]))
+						// ignore successful lines (beginning with 'INSERT')
+						if( ! preg_match('/^INSERT/', $line))
 						{
 							// here is where we have work
 							$this->db->select( 'contacts_id' );
@@ -251,16 +255,32 @@ class Admin extends Controller {
 							}
 						}
 					}
+					// Replace line with SQL query if contact found.
 					if ( $id )
 					{
-						// let's replace searched fields by the id we found
-						if ( count( $search_fields ) < count( $values ))
-						{
-							$without_search_fields = array();
-							for ( $i = count( $search_fields ); $i < count( $values ); $i++ )
-								$without_search_fields[] = $values[$i];
-							$new_csv.= $id . ',' . join( ',', $without_search_fields ) . "\n";
+						// Christophe,Gragnic,tyzen_emails,email,the_email,email_details,the_details
+						// INSERT INTO tyzen_emails (contact_id, email, email_details) VALUES (1, 'the_email', 'the_details');
+						$non_search_fields = array();
+						for ( $i = count( $search_fields ); $i < count( $values ); $i++ )
+							$non_search_fields[] = $values[$i];
+						$table = $non_search_fields[0];
+
+						// non_search_fields must be odd
+						if ( ! count( $non_search_fields ) % 2 ) {
+							$new_csv.= $line . "\n";
+							continue;
 						}
+						$columns_number = (count( $non_search_fields ) - 1) / 2;
+
+						$columns = array("contact_id");
+						for ( $i = 0; $i < $columns_number; $i++ )
+							$columns[] = $non_search_fields[$i * 2 + 1];
+
+						$values = array($id);
+						for ( $i = 0; $i < $columns_number; $i++ )
+							$values[] = $non_search_fields[$i * 2 + 2];
+						$new_csv.= 'INSERT INTO ' . $table . ' (' . join(", ", $columns) . ") VALUES ('" . join("', '", $values) . "');" . "\n";
+
 					}
 					else
 					{
@@ -286,8 +306,8 @@ class Admin extends Controller {
 		$prefs = array(
 				'tables'     => $this->config->item( 'ty_db_tables' ),
 				'ignore'     => array(),
-				'format'     => 'zip',                 // gzip, zip, txt
-				'filename'   => $filename . '.sql',    // file in the zip
+				'format'     => 'zip',              // gzip, zip, txt
+				'filename'   => $filename . '.sql', // file in the zip
 				'add_drop'   => TRUE,
 				'add_insert' => TRUE,
 				'newline'    => "\n"
@@ -322,8 +342,8 @@ class Admin extends Controller {
 		{
 			$vcf_content = $this->load->view(
 				'tyzen/locations/view_vcf',
-                array('contacts' => $contacts,
-                    'location' => $location,
+				array('contacts' => $contacts,
+					'location' => $location,
 					'locations' => $locations['locations'],
 					'cities' => $locations['cities']),
 				true);
@@ -378,20 +398,20 @@ class Admin extends Controller {
 		$files = array();
 		$ext = '.txt';
 
-        $today_mmdd = date('md');
-        $today_year = date('Y');
+		$today_mmdd = date('md');
+		$today_year = date('Y');
 		foreach($contacts['contacts'] as $contact)
 		{
-            $dob = $contact['date_of_birth'];
-            if ($dob == '' || $dob == '0000-00-00') continue;
-            $dob_mmdd = substr($dob, 5, 2) . substr($dob, 8, 2);
-            $dob_year = substr($dob, 0, 4);
-            $age = $today_year - $dob_year;
-            $anniv_year = $today_year;
-            if (strcmp($today_mmdd, $dob_mmdd) > 0) {
-                $age++;
-                $anniv_year++;
-            }
+			$dob = $contact['date_of_birth'];
+			if ($dob == '' || $dob == '0000-00-00') continue;
+			$dob_mmdd = substr($dob, 5, 2) . substr($dob, 8, 2);
+			$dob_year = substr($dob, 0, 4);
+			$age = $today_year - $dob_year;
+			$anniv_year = $today_year;
+			if (strcmp($today_mmdd, $dob_mmdd) > 0) {
+				$age++;
+				$anniv_year++;
+			}
 			$txt_name = norm($anniv_year.$dob_mmdd.' '.$contact['lastname'].' '.$contact['firstname']);
 			$files[ $txt_name . $ext ] = $age.' ans ('.$dob.')';
 		}

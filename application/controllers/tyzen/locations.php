@@ -120,7 +120,7 @@ class Locations extends Controller {
 				if (trim($this->input->post('delete_phone')) != '')
 				{
 					$this->db->where( 'location_id', $location_id);
-					$this->db->where( 'phones_for_locations', trim($this->input->post('delete_phone')));
+					$this->db->where( 'phones_for_locations', $this->input->post('delete_phone'));
 					$this->db->delete( $this->config->item( 'phones_for_locations','ty_db_tables' ));
 					
 					$this->validation->delete_phone = '';
