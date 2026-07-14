@@ -27,6 +27,7 @@
 	</head>
 	<body>
 		<div class="header-links"><?php echo anchor_popup( 'tyzen/admin/txts', $this->lang->line( 'ty_txts' )); ?></div>
+		<div class="header-links"><?php echo anchor_popup( 'tyzen/tags/table', $this->lang->line( 'ty_tags_table' )); ?></div>
 		<div class="header-links"><?php echo anchor_popup( 'tyzen/admin/vcfs', $this->lang->line( 'ty_vcfs' )); ?></div>
 		<div class="header-links"><?php echo anchor_popup( 'tyzen/admin/vcf', $this->lang->line( 'ty_global_vcf' )); ?></div>
 		<div class="header-links"><?php echo anchor_popup( 'tyzen/admin/backup_db', $this->lang->line( 'ty_backup' )); ?></div>
