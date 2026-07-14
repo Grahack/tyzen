@@ -415,6 +415,7 @@ class Tyzen_model extends Model {
 		$this_year = array();
 		$limit = 1000;
 		$count = 0;
+		date_default_timezone_set('Europe/Paris');
 		$today = date('m-d');
 		foreach( $birthdays as $date => $contacts)
 		{
