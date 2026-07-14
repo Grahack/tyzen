@@ -15,6 +15,7 @@ $lang['ty_vcf'] = "VCF";
 $lang['ty_txts'] = "TXTs";
 $lang['ty_txt'] = "TXT";
 $lang['ty_all'] = "All";
+$lang['ty_tags_table'] = "Tableaux de tags";
 $lang['ty_no_data'] = "pas de data";
 $lang['ty_edit_this_tag'] = "edit this tag";
 $lang['ty_email_contacts'] = "email these contacts";
