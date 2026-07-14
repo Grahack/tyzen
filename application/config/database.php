@@ -41,7 +41,7 @@ $db['default']['hostname'] = "localhost";
 $db['default']['username'] = "root";
 $db['default']['password'] = "";
 switch($_SERVER['HTTP_HOST']){
-    case '127.0.0.1:8880': $db_path = "sqlite:/home/chri/prj/tyzen/tyzen/src/contacts.db";
+    case '127.0.0.1:8080': $db_path = "sqlite:/home/chri/prj/tyzen/tyzen/src/contacts.db";
         break;
     case 'baco.myftp.org': $db_path = "sqlite:/home/chri/apps/tyzen/contacts.db";
         break;
