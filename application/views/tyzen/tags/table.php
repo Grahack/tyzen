@@ -1,6 +1,7 @@
 <span class="nav"><?php echo anchor('tyzen/contacts', $this->lang->line('ty_contacts'));?></span>
 <span class="nav"><?php echo anchor('tyzen/locations', $this->lang->line('ty_locations'));?></span>
 <span class="nav"><?php echo anchor('tyzen/tags', $this->lang->line('ty_tags'));?></span>
+<p>x Means "has no tag".</p>
 <table class="contacts">
 <?php
 	$line = 0;
